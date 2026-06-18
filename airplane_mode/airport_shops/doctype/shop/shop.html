@@ -1,0 +1,25 @@
+{% extends "templates/web.html" %}
+{% block page_content %}
+
+<h1>{{ doc.shop_name }}</h1>
+
+<div class="shop-details">
+    <h3>Shop Details</h3>
+    <ul>
+        <li>Shop Number: {{ doc.shop_number }}</li>
+        <li>Type: {{ doc.shop_type }}</li>
+        <li>Airport: {{ doc.airport }}</li>
+        <li>Area: {{ doc.area }} sq ft</li>
+        <li>Status: {{ doc.status }}</li>
+        <li>Rent Amount: {{ doc.rent_amount }}</li>
+    </ul>
+
+    {% if doc.status == "Available" %}
+    <a href="/shop-inquiry?shop={{ doc.name }}"
+       class="btn btn-primary">
+        Interested in this Shop?
+    </a>
+    {% endif %}
+</div>
+
+{% endblock %}

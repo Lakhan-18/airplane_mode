@@ -1,0 +1,5 @@
+{% extends "templates/web.html" %}
+{% block page_content %}
+{% set color = frappe.form_dict.get("color") or "black" %}
+<div style="width:400px;height:200px;background-color:{{ color }};margin:50px auto;"></div>
+{% endblock %}
